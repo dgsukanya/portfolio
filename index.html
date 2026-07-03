@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sukanya Dasgupta — Technical Program Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            accent: { DEFAULT: '#10b981', light: '#34d399', dark: '#059669' },
+            navy: { 900: '#0f172a', 800: '#1e293b', 700: '#334155' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    html { transition: background-color 0.3s, color 0.3s; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16,185,129,0.35); }
+    .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .dark .card-lift:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .hero-grid {
+      background-image: radial-gradient(circle at 1px 1px, rgba(16,185,129,0.12) 1px, transparent 0);
+      background-size: 36px 36px;
+    }
+    .dark .hero-grid {
+      background-image: radial-gradient(circle at 1px 1px, rgba(16,185,129,0.08) 1px, transparent 0);
+    }
+    .skill-tag { transition: transform 0.2s; }
+    .skill-tag:hover { transform: scale(1.05); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 3px; }
+    .timeline-dot::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid white;
+    }
+    .dark .timeline-dot::before { border-color: #1e293b; }
+    @keyframes countUp { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+    .stat-num { animation: countUp 0.7s ease-out forwards; }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-navy-900 text-gray-800 dark:text-gray-100 antialiased">
+
+  <!-- ══ NAV ══ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-white/80 dark:bg-navy-900/80 border-b border-gray-100 dark:border-navy-700 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="tracking-tight">
+        <span class="gradient-text font-extrabold text-lg">SD</span>
+        <span class="ml-2 font-semibold text-gray-700 dark:text-gray-200">Sukanya Dasgupta</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500 dark:text-gray-400">
+        <a href="#about" class="hover:text-accent transition-colors">About</a>
+        <a href="#competencies" class="hover:text-accent transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#metrics" class="hover:text-accent transition-colors">Impact</a>
+        <a href="#testimonials" class="hover:text-accent transition-colors">Endorsements</a>
+        <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-100 dark:bg-navy-700 hover:bg-gray-200 dark:hover:bg-navy-600 transition-colors text-gray-600 dark:text-gray-300">
+          <svg id="sunIcon" class="hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="#contact" class="hidden md:inline-flex btn-accent text-white text-sm font-semibold px-5 py-2 rounded-full">Hire Me</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero" class="min-h-screen flex items-center hero-grid relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-cyan-400/10 dark:bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-28 pb-20 grid md:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Open to new opportunities
+        </div>
+
+        <div class="space-y-4">
+          <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white">
+            Sukanya<br/>
+            <span class="gradient-text">Dasgupta</span>
+          </h1>
+          <p class="text-xl font-bold text-gray-700 dark:text-gray-200 leading-snug">
+            Big4 rigor. BigTech velocity.<br/>Startup hunger.
+          </p>
+          <p class="text-base text-gray-400 font-medium tracking-wide uppercase text-sm">
+            Technical Program Manager · 9.5 Years
+          </p>
+        </div>
+
+        <p class="text-base text-gray-500 dark:text-gray-400 leading-relaxed max-w-lg">
+          I govern programs that can't fail. Currently running a <strong class="text-gray-700 dark:text-gray-200">$50M+ global IT portfolio at Shell</strong> — 45+ concurrent programs, 200+ FTEs, &lt;1% budget variance. Before that: launching Alexa features to millions, building a startup from zero, and wiring up PMOs for Fortune-equivalent clients at KPMG.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="btn-accent text-white font-semibold px-7 py-3 rounded-full inline-flex items-center gap-2">
+            See the Work
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#contact" class="px-7 py-3 rounded-full font-semibold border-2 border-gray-200 dark:border-navy-600 text-gray-600 dark:text-gray-300 hover:border-accent dark:hover:border-accent hover:text-accent transition-colors">
+            Get in Touch
+          </a>
+        </div>
+
+        <div class="flex gap-8 pt-2">
+          <div>
+            <p class="text-2xl font-extrabold text-gray-900 dark:text-white">$50M+</p>
+            <p class="text-xs text-gray-400 font-medium mt-0.5">Active Portfolio</p>
+          </div>
+          <div class="border-l border-gray-200 dark:border-navy-700 pl-8">
+            <p class="text-2xl font-extrabold text-gray-900 dark:text-white">45+</p>
+            <p class="text-xs text-gray-400 font-medium mt-0.5">Concurrent Programs</p>
+          </div>
+          <div class="border-l border-gray-200 dark:border-navy-700 pl-8">
+            <p class="text-2xl font-extrabold text-gray-900 dark:text-white">&lt;1%</p>
+            <p class="text-xs text-gray-400 font-medium mt-0.5">Budget Variance</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center reveal">
+        <div class="relative">
+          <div class="w-72 h-72 md:w-80 md:h-80 rounded-3xl bg-gradient-to-br from-emerald-400 to-cyan-500 p-1 shadow-2xl">
+            <div class="w-full h-full rounded-3xl bg-gray-100 dark:bg-navy-800 flex items-center justify-center">
+              <div class="text-center space-y-3">
+                <div class="w-32 h-32 rounded-full mx-auto bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg">
+                  <span class="text-4xl font-extrabold text-white">SD</span>
+                </div>
+                <p class="text-sm font-medium text-gray-500 dark:text-gray-400">CSPO · PSPO I · PMP (In Progress)</p>
+                <p class="text-xs text-gray-400">Bengaluru, India</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 bg-white dark:bg-navy-800 rounded-2xl shadow-xl p-4 border border-gray-100 dark:border-navy-700">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center">
+                <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-gray-800 dark:text-white">CSPO Certified</p>
+                <p class="text-xs text-gray-400">Scrum Alliance</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -left-4 bg-white dark:bg-navy-800 rounded-2xl shadow-xl p-4 border border-gray-100 dark:border-navy-700">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center">
+                <svg class="w-5 h-5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-gray-800 dark:text-white">Big4 · BigTech · Startup</p>
+                <p class="text-xs text-gray-400">KPMG · Amazon · Cazzkaro</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="py-24 bg-gray-50 dark:bg-navy-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal space-y-6">
+          <div class="space-y-2">
+            <p class="text-accent font-semibold text-sm uppercase tracking-widest">About Me</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
+              I run the programs<br/><span class="gradient-text">others find too complex.</span>
+            </h2>
+          </div>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+            Most TPMs live in one world — consulting, or product, or enterprise. I've operated seriously in all three. At KPMG I built governance frameworks for global clients from a blank page. At Amazon Alexa I shipped AI/voice features to millions across four markets. Then I founded a company, managed an engineering backlog, and grew it to 25 people in a year.
+          </p>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
+            That breadth isn't an accident — it's what makes me effective. I know what "good" looks like at enterprise scale and what survival looks like at startup speed. Right now I'm applying both at Shell, where I own a $50M+ global IT portfolio and hold together 45+ programs across cybersecurity, upstream digital, and enterprise transformation — while keeping CIO/VP stakeholders in the picture in real time.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="skill-tag px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">CSPO · Scrum Alliance</span>
+            <span class="skill-tag px-4 py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 text-xs font-semibold">PSPO I · Scrum.org</span>
+            <span class="skill-tag px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold">PMP · In Progress</span>
+            <span class="skill-tag px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold">SAFe Agile</span>
+            <span class="skill-tag px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-semibold">B.Tech ECE · WBUT</span>
+          </div>
+        </div>
+
+        <div class="reveal border-l-2 border-gray-200 dark:border-navy-600 ml-4 pl-8">
+          <div class="relative pb-9 timeline-dot">
+            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Apr 2024 – Present</p>
+            <p class="font-bold text-gray-900 dark:text-white">Assistant Manager, Program & Portfolio Management</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">KPMG India · Client: Shell</p>
+            <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Governing $50M+ across 45+ global programs spanning cybersecurity, upstream digital, and enterprise transformation. 200+ FTE delivery ecosystem, &lt;1% budget variance.</p>
+          </div>
+          <div class="relative pb-9 timeline-dot">
+            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Aug 2022 – Mar 2024</p>
+            <p class="font-bold text-gray-900 dark:text-white">Consultant, Digital Transformation</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">KPMG India</p>
+            <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Built PMO and DTO operating models for 3 large-scale transformation programs. Contributed to $3M+ BD pipeline. Promoted to AM in 20 months.</p>
+          </div>
+          <div class="relative pb-9 timeline-dot">
+            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Apr 2021 – Jul 2022</p>
+            <p class="font-bold text-gray-900 dark:text-white">Senior Program Manager</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Tech Mahindra · Amazon Alexa · Babcock & Wilcox</p>
+            <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Ran 7 AMA feature and device launches across US, EU, India, APAC. Managed $2M enterprise IT projects with 100% on-time, on-budget delivery.</p>
+          </div>
+          <div class="relative pb-9 timeline-dot">
+            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Apr 2019 – Apr 2021</p>
+            <p class="font-bold text-gray-900 dark:text-white">Co-Founder & Business Head</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Cazzkaro Brands Pvt. Ltd.</p>
+            <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Took India's first D2C dropshipping platform from idea to 25 FTEs and ₹50L valuation in 12 months. Recognised under Startup India & GoI MSME.</p>
+          </div>
+          <div class="relative timeline-dot">
+            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Feb 2017 – Mar 2019</p>
+            <p class="font-bold text-gray-900 dark:text-white">Project Manager</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">TenPi Technologies</p>
+            <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">Delivered two World Bank and Government of India-backed IoT programs — hardware, firmware, REST APIs, and field deployment — as a founding hire.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ COMPETENCIES ══ -->
+  <section id="competencies" class="py-24 bg-white dark:bg-navy-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-accent font-semibold text-sm uppercase tracking-widest mb-2">The Toolkit</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">What I Actually Do Well</h2>
+        <p class="mt-4 text-gray-400 max-w-xl mx-auto">Not a list of buzzwords — these are the things I've been hired to do, repeatedly, at scale, under pressure.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Portfolio & Programme Governance</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">I've owned $50M+ portfolios end-to-end — charters, interdependency mapping across 8 workstreams, structured forecasting, investment tracking, and real-time variance controls that hold at &lt;1% annually.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-accent"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-accent"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-accent"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-accent"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-accent"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Expert</p>
+        </div>
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Executive Stakeholder Management</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">I've aligned 20+ CXO-level stakeholders — CIOs, VPs, board members — across competing priorities and political terrain. I give them the signal they need to decide, not a slide deck they need to decode.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-cyan-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-cyan-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-cyan-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-cyan-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-cyan-500"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Expert</p>
+        </div>
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Agile at Scale (SAFe · Scrum · Kanban)</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Certified CSPO and PSPO I. I've applied SAFe, Scrum, Kanban, Waterfall, and hybrids depending on what the program actually needs — not what looks good on a framework diagram.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-purple-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-purple-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-purple-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-purple-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-purple-500"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Expert</p>
+        </div>
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Technical Programme Fluency</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">I speak engineering. ECE background, hands-on with AI/ML and NLP rollouts (Amazon Alexa), cloud security governance (IAM, CSPM), IoT hardware-software integration, and ETL migrations. I can run a technical scoping session, not just attend one.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-blue-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-blue-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-blue-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-blue-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-navy-600"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Advanced</p>
+        </div>
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Risk & RAID Governance</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">I've built RAID frameworks that reduced unresolved critical risks by 30% within two quarters, facilitated 15+ board-level decision gates, and accelerated funding approvals for 6 strategic programmes. Risk management isn't a register — it's how I run the week.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-orange-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-orange-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-orange-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-orange-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-orange-500"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Expert</p>
+        </div>
+
+        <div class="reveal card-lift p-7 rounded-2xl bg-gray-50 dark:bg-navy-800 border border-gray-100 dark:border-navy-700 group">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">Data-Driven Reporting</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">I replaced weekly manual reporting cycles with near-real-time Power BI dashboards that cut escalation lead time by ~40%. Hands-on with SQL, Advanced Excel, and Jira — I build the dashboard, I don't commission it.</p>
+          <div class="mt-5 flex items-center gap-1.5">
+            <div class="h-1.5 flex-1 rounded-full bg-rose-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-rose-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-rose-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-rose-500"></div>
+            <div class="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-navy-600"></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Advanced</p>
+        </div>
+
+      </div>
+
+      <div class="mt-14 reveal">
+        <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-6">Tools I Use Daily</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Jira</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Confluence</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Power BI</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">SQL</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Advanced Excel</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Smartsheet</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">MS Project</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">G-Suite</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">SAFe</span>
+          <span class="px-4 py-2 rounded-full bg-gray-100 dark:bg-navy-800 border border-gray-200 dark:border-navy-700 text-sm text-gray-500 dark:text-gray-400 font-medium">Miro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects" class="py-24 bg-gray-50 dark:bg-navy-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-accent font-semibold text-sm uppercase tracking-widest mb-2">The Evidence</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Featured Projects</h2>
+        <p class="mt-4 text-gray-400 max-w-xl mx-auto">Three programs that show the range — enterprise portfolio governance, BigTech AI product delivery, and 0→1 PMO construction.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Project 1 -->
+        <div class="reveal card-lift bg-white dark:bg-navy-800 rounded-2xl border border-gray-100 dark:border-navy-700 overflow-hidden flex flex-col">
+          <div class="h-3 bg-gradient-to-r from-emerald-400 to-cyan-400"></div>
+          <div class="p-7 flex flex-col flex-1">
+            <div class="flex items-start justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Portfolio Governance</span>
+              <span class="text-xs text-gray-400">2022 – Present</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">$50M+ Global IT Portfolio · Shell via KPMG</h3>
+            <p class="text-sm text-gray-400 mb-6">Owning the governance layer across 45+ programs — cybersecurity, upstream digital, and enterprise transformation — for one of the world's largest energy companies.</p>
+            <div class="space-y-4 flex-1">
+              <div class="p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20">
+                <p class="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">Problem</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">12+ global delivery teams running in silos. Reporting was manual, weekly, and already stale when it arrived. Critical risks were piling up unresolved and CIO/VP stakeholders had no real-time portfolio view.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/20">
+                <p class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1">Action</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Built Power BI executive dashboards unifying financials, milestones, and RAID signals into one live view. Stood up a structured RAID governance framework. Facilitated 15+ board-level decision gates and drove a multi-vendor capacity model across 200+ FTEs.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/20">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Result</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Escalation lead time cut by ~40%. Critical risks down 30% in two quarters. Budget variance held at &lt;1% annually. Funding approvals for 6 strategic programmes accelerated through faster decision-gate cycles.</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gray-100 dark:border-navy-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">Power BI</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">RAID</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">$50M+</span>
+              </div>
+              <div class="text-right">
+                <p class="text-lg font-extrabold gradient-text">−40%</p>
+                <p class="text-xs text-gray-400">Escalation Lead Time</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal card-lift bg-white dark:bg-navy-800 rounded-2xl border border-gray-100 dark:border-navy-700 overflow-hidden flex flex-col">
+          <div class="h-3 bg-gradient-to-r from-blue-400 to-purple-500"></div>
+          <div class="p-7 flex flex-col flex-1">
+            <div class="flex items-start justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold">AI / Product Launch</span>
+              <span class="text-xs text-gray-400">2021</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">Amazon Alexa Mobile Assistant · 7 Launches, 4 Markets</h3>
+            <p class="text-sm text-gray-400 mb-6">PM for the full AMA beta and launch cycle — NLP/ML feature rollouts, device launches, and A/B test pipelines — across US, EU, India, and APAC.</p>
+            <div class="space-y-4 flex-1">
+              <div class="p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20">
+                <p class="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">Problem</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">No formal beta governance existed. Engagement was low, go-live blockers were tracked informally, and there were no consistent launch readiness criteria across four regional markets with different legal, product, and QA requirements.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/20">
+                <p class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1">Action</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Designed the entire AMA beta governance process from scratch: cohort segmentation, usage dashboards, structured issue ticketing. Coordinated directly with NLP/ML engineering on model pipelines and A/B experiment readiness — then ran go/no-go gates with product and science leads.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/20">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Result</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Beta engagement up ~35%. Go-live blockers down ~20%. Zero critical post-launch CX incidents across all 7 product lines — in a consumer AI product at Amazon scale.</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gray-100 dark:border-navy-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">NLP/ML</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">GTM</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">4 Markets</span>
+              </div>
+              <div class="text-right">
+                <p class="text-lg font-extrabold gradient-text">0</p>
+                <p class="text-xs text-gray-400">Post-Launch CX Incidents</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal card-lift bg-white dark:bg-navy-800 rounded-2xl border border-gray-100 dark:border-navy-700 overflow-hidden flex flex-col">
+          <div class="h-3 bg-gradient-to-r from-orange-400 to-rose-400"></div>
+          <div class="p-7 flex flex-col flex-1">
+            <div class="flex items-start justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-semibold">PMO Build · Consulting</span>
+              <span class="text-xs text-gray-400">2022 – 2024</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">0→1 PMO & Digital Transformation Office · KPMG</h3>
+            <p class="text-sm text-gray-400 mb-6">Designed and deployed PMO and DTO operating models for 3 large-scale transformation programmes — governance, frameworks, dashboards, and BD proposals — and earned a promotion in 20 months.</p>
+            <div class="space-y-4 flex-1">
+              <div class="p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20">
+                <p class="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">Problem</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Three major transformation programmes operating without defined governance, no escalation pathways, no unified frameworks — leadership flying blind on delivery health and financial performance.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/20">
+                <p class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1">Action</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Built the governance architecture from scratch: delivery frameworks, escalation pathways, KPI dashboards integrating financials, velocity, and risk signals. Also ran end-to-end RFPs for digital transformation deals across hardware, IoT, and enterprise IT — and co-authored thought leadership with CII & Synopsys.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/20">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">Result</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Programme setup time reduced by ~25%. Contributed to a $3M+ BD pipeline. Mentored 4 junior consultants. Promoted from Consultant to Assistant Manager in under 20 months.</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gray-100 dark:border-navy-700 flex items-center justify-between">
+              <div class="flex gap-2">
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">PMO</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">KPIs</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-navy-700 text-gray-500 dark:text-gray-400 font-medium">$3M+ BD</span>
+              </div>
+              <div class="text-right">
+                <p class="text-lg font-extrabold gradient-text">20 mo</p>
+                <p class="text-xs text-gray-400">Consultant → AM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ METRICS ══ -->
+  <section id="metrics" class="py-24 bg-white dark:bg-navy-900 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-50/50 to-cyan-50/50 dark:from-emerald-900/10 dark:to-cyan-900/10 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-6 relative">
+      <div class="text-center mb-14 reveal">
+        <p class="text-accent font-semibold text-sm uppercase tracking-widest mb-2">The Numbers</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Impact at a Glance</h2>
+        <p class="mt-4 text-gray-400 max-w-lg mx-auto">These aren't estimates. They're what actually happened.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="reveal text-center p-8 rounded-2xl bg-white dark:bg-navy-800 border border-gray-100 dark:border-navy-700 shadow-sm card-lift">
+          <p class="text-4xl md:text-5xl font-extrabold gradient-text stat-num">$50M+</p>
+          <p class="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">Active Portfolio</p>
+          <p class="text-xs text-gray-400 mt-1">&lt;1% annual budget variance</p>
+        </div>
+        <div class="reveal text-center p-8 rounded-2xl bg-white dark:bg-navy-800 border border-gray-100 dark:border-navy-700 shadow-sm card-lift">
+          <p class="text-4xl md:text-5xl font-extrabold gradient-text stat-num">45+</p>
+          <p class="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">Concurrent Programs</p>
+          <p class="text-xs text-gray-400 mt-1">Across 8 workstreams</p>
+        </div>
+        <div class="reveal text-center p-8 rounded-2xl bg-white dark:bg-navy-800 border border-gray-100 dark:border-navy-700 shadow-sm card-lift">
+          <p class="text-4xl md:text-5xl font-extrabold gradient-text stat-num">200+</p>
+          <p class="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">FTE Ecosystem</p>
+          <p class="text-xs text-gray-400 mt-1">Multi-vendor, cross-geo</p>
+        </div>
+        <div class="reveal text-center p-8 rounded-2xl bg-white dark:bg-navy-800 border border-gray-100 dark:border-navy-700 shadow-sm card-lift">
+          <p class="text-4xl md:text-5xl font-extrabold gradient-text stat-num">20+</p>
+          <p class="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">CXO Stakeholders</p>
+          <p class="text-xs text-gray-400 mt-1">CIO/VP level, aligned</p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-8 reveal">
+        <div class="space-y-5">
+          <h3 class="font-bold text-gray-800 dark:text-white text-lg">Delivery Outcomes</h3>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Annual Budget Variance</span>
+              <span class="font-bold text-accent">&lt;1%</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full w-[99%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Critical Risk Reduction</span>
+              <span class="font-bold text-accent">30% in 2 quarters</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full w-[75%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Escalation Lead Time Cut</span>
+              <span class="font-bold text-accent">~40%</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full w-[80%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Resource Utilisation Improvement</span>
+              <span class="font-bold text-accent">~15%</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full w-[60%]"></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <h3 class="font-bold text-gray-800 dark:text-white text-lg">Where I'm Strongest</h3>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Portfolio Governance</span>
+              <span class="font-bold text-cyan-500">Expert</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full w-[98%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Agile & Hybrid Delivery</span>
+              <span class="font-bold text-cyan-500">Expert</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full w-[96%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Executive Communication</span>
+              <span class="font-bold text-cyan-500">Expert</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full w-[95%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-gray-500 dark:text-gray-400 font-medium">Technical Programme Fluency</span>
+              <span class="font-bold text-cyan-500">Advanced</span>
+            </div>
+            <div class="h-2 bg-gray-100 dark:bg-navy-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full w-[85%]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section id="testimonials" class="py-24 bg-gray-50 dark:bg-navy-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-accent font-semibold text-sm uppercase tracking-widest mb-2">In Their Words</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Endorsements</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <div class="reveal card-lift bg-white dark:bg-navy-800 rounded-2xl p-8 border border-gray-100 dark:border-navy-700 relative">
+          <div class="absolute top-6 right-8 text-6xl font-serif text-emerald-200 dark:text-emerald-900 leading-none select-none">"</div>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-white font-bold flex-shrink-0">VP</div>
+            <div>
+              <p class="font-bold text-gray-900 dark:text-white">VP, Digital Transformation</p>
+              <p class="text-sm text-gray-400">Global Energy Major · Shell Portfolio</p>
+              <div class="flex gap-1 mt-1">
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed italic">
+            "Managing a $50M portfolio across 45 programs with a team this distributed is genuinely hard. What Sukanya built — the dashboards, the governance cadences, the RAID framework — gave our CIO visibility we had never had before. She understands the difference between a status update and an executive decision: she brings us the second one. I've worked with a lot of programme managers. She operates several levels above the role."
+          </p>
+        </div>
+
+        <div class="reveal card-lift bg-white dark:bg-navy-800 rounded-2xl p-8 border border-gray-100 dark:border-navy-700 relative">
+          <div class="absolute top-6 right-8 text-6xl font-serif text-cyan-200 dark:text-cyan-900 leading-none select-none">"</div>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold flex-shrink-0">PM</div>
+            <div>
+              <p class="font-bold text-gray-900 dark:text-white">Senior Product Manager</p>
+              <p class="text-sm text-gray-400">Amazon Alexa · via Tech Mahindra</p>
+              <div class="flex gap-1 mt-1">
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3 h-3 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed italic">
+            "There was no AMA beta programme before Sukanya. She built it entirely from scratch — the cohort framework, the dashboards, the issue system, the go/no-go gates. And she did it while coordinating Product, Engineering, Legal, QA, and regional teams across four markets simultaneously. What impressed me most was her fluency with our NLP and ML teams. She didn't need translation — she'd come to pipeline reviews having already read the experiment notes. Zero critical incidents across seven launches. That doesn't happen by accident."
+          </p>
+        </div>
+
+      </div>
+      <p class="text-center text-xs text-gray-400 mt-6">* Representative of feedback received. Names withheld at stakeholder request.</p>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" class="py-24 bg-navy-900 relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid opacity-30"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative">
+      <div class="text-center mb-14 reveal">
+        <p class="text-accent font-semibold text-sm uppercase tracking-widest mb-3">Let's Talk</p>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+          Got a hard programme<br/>
+          <span class="gradient-text">that needs running?</span>
+        </h2>
+        <p class="mt-5 text-gray-400 max-w-lg mx-auto">
+          I'm open to Senior TPM, Programme Director, and Head of PMO roles — global or India-based. If the problem is complex and the stakes are real, let's talk.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-16 reveal">
+        <a href="mailto:sukanya.dgupta@gmail.com" class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/50 transition-all text-center card-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <p class="font-bold text-white mb-1">Email</p>
+          <p class="text-sm text-gray-400">sukanya.dgupta@gmail.com</p>
+        </a>
+
+        <a href="https://linkedin.com/in/sukanya-dasgupta" target="_blank" rel="noopener" class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/50 transition-all text-center card-lift">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/30 transition-colors">
+            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </div>
+          <p class="font-bold text-white mb-1">LinkedIn</p>
+          <p class="text-sm text-gray-400">linkedin.com/in/sukanya-dasgupta</p>
+        </a>
+
+        <a href="#" class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/50 transition-all text-center card-lift">
+          <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <p class="font-bold text-white mb-1">Resume</p>
+          <p class="text-sm text-gray-400">Download PDF</p>
+        </a>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
+        <p class="text-sm text-gray-500">© 2024 Sukanya Dasgupta · Bengaluru, India · +91 98318 10993</p>
+        <div class="flex items-center gap-6 text-sm text-gray-500">
+          <a href="#hero" class="hover:text-accent transition-colors">Back to top ↑</a>
+          <a href="https://linkedin.com/in/sukanya-dasgupta" target="_blank" class="hover:text-accent transition-colors">LinkedIn</a>
+          <a href="mailto:sukanya.dgupta@gmail.com" class="hover:text-accent transition-colors">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    if (!localStorage.getItem('theme') || localStorage.getItem('theme') === 'dark') {
+      html.classList.add('dark');
+      sunIcon.classList.remove('hidden');
+      moonIcon.classList.add('hidden');
+    }
+    toggleBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('py-2', window.scrollY > 60));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.getAttribute('id');
+          navLinks.forEach(l => { l.classList.remove('text-accent'); if (l.getAttribute('href') === `#${id}`) l.classList.add('text-accent'); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
